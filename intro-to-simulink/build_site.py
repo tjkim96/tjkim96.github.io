@@ -47,7 +47,7 @@ TOPICS = [
     goals=["Explain why engineers simulate and when Simulink is a useful choice",
            "Tell the difference between evidence from a simulation and validation against the real system",
            "Build a first-order model and check it against a known solution"],
-    videos=["Why Learn Simulink?", "Start the Week in MATLAB Course Designer",
+    videos=["Why Learn Simulink?",
             "Why Engineers Need Models and Simulink", "Build Your First Simulink Model",
             "How to Model a Differential Equation in Simulink", "Initial Conditions and Reference Checks in Simulink"],
     readings=[herman("sections 1.1 and 2.2: solving an ODE, and Newton's law of cooling (pp. 1 and 29)"),
