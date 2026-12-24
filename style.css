@@ -23,6 +23,7 @@ a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
   display:block;padding:22px 24px;text-decoration:none;color:var(--ink);
   background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .15s;
 }
+.course + .course{margin-top:14px;}
 .course:hover{color:var(--ink);border-color:var(--accent);}
 .course p{margin:0 0 14px;}
 .go{font-family:var(--sans);font-weight:600;color:var(--accent-ink);}

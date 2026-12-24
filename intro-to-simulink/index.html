@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Simulink for Mechanical Engineers</title>
+<meta name="description" content="A video course that teaches mechanical engineers to build, run, and check Simulink models, from a first cooling model to an independent project.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Intro&nbsp;to&nbsp;Simulink <span>· for mechanical engineers</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="index.html#topics">Topics</a>
+      <a href="https://www.youtube.com/@jaisohnkim" target="_blank" rel="noopener">YouTube ↗</a>
+      <a href="https://tjkim96.github.io/">Jaisohn Kim</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <h1>Introduction to Simulink for Mechanical Engineers</h1>
+  <p class="lede">Learn to take a mechanical system's governing equations, build the model in Simulink, and check
+  that the results make sense. Every topic works through real mechanical engineering examples: heat transfer,
+  vibration, suspensions, tanks, and feedback control.</p>
+  <p class="callout">The course is in production and no lectures are published yet. The topics and titles below show the plan and may change.</p>
+</section>
+
+<figure class="chain">
+  <p class="eq"><i>m</i> <i>x</i>″ + <i>c</i> <i>x</i>′ + <i>k</i> <i>x</i> = <i>F</i></p>
+  <a href="assets/platform-model.png" aria-label="Open the model diagram full size"><img src="assets/platform-model.png" width="1828" height="583" alt="Simulink model of a mass-spring-damper. The net force passes through a gain of 1/m and two integrators to give position, with damping and spring forces fed back."></a>
+  <img class="plot" src="assets/platform-response.png" width="1056" height="644" alt="Position against time. The platform starts at 0.02 meters and oscillates with shrinking amplitude until it settles at zero after about 6 seconds.">
+  <figcaption>One of the first models in the course: a platform on a spring and damper, from its equation to a
+  Simulink model to its motion after being released from 20 mm.</figcaption>
+</figure>
+
+<section>
+  <h2>Who it is for</h2>
+  <p>Mechanical engineering juniors and seniors, and anyone with a similar background. You should be comfortable
+  with MATLAB or numerical methods, differential equations, and introductory control. No Simulink experience is
+  assumed. You need MATLAB and Simulink to follow along.</p>
+</section>
+
+<section>
+  <h2>How to use this site</h2>
+  <ul class="howto">
+    <li>Take the topics in order. Each one builds on the models before it, and the course is planned at about one topic a week.</li>
+    <li>Build each model yourself as you watch. The equations are given, so you can focus on the model.</li>
+    <li>The readings are optional. They show the same ideas in another author's words.</li>
+    
+  </ul>
+  <p>This site covers the lectures and readings. The practice exercises and homework are not posted here.</p>
+</section>
+
+<section id="topics">
+  <h2>Topics</h2>
+  <h3 class="part">First models: from equations to block diagrams</h3>
+<div class="topicgrid">
+<a class="topiccard" href="first-model.html">
+  <h4>Why Simulate, Why Simulink, and Your First Model</h4>
+  <p>Cooling aluminum component</p>
+</a>
+<a class="topiccard" href="equations-and-states.html">
+  <h4>Equations, States, and Integrator Chains</h4>
+  <p>Mass-spring-damper and pendulum</p>
+</a>
+<a class="topiccard" href="nonlinear-blocks.html">
+  <h4>Coupled Equations and Nonlinear Blocks</h4>
+  <p>Coupled thermal masses and a driven rotor</p>
+</a>
+</div>
+<h3 class="part">Studies run from MATLAB, solver accuracy, and debugging</h3>
+<div class="topicgrid">
+<a class="topiccard" href="matlab-studies.html">
+  <h4>MATLAB-Driven Simulation Studies</h4>
+  <p>Choosing a damper</p>
+</a>
+<a class="topiccard" href="solvers.html">
+  <h4>Solvers and Numerical Credibility</h4>
+  <p>Coupled thermal masses and vibration</p>
+</a>
+<a class="topiccard" href="debugging.html">
+  <h4>Debugging, Algebraic Loops, and Physical Boundaries</h4>
+  <p>Coated cooling component and a draining tank</p>
+</a>
+</div>
+<h3 class="part">Larger systems: subsystems, sampling, feedback, data, and modes</h3>
+<div class="topicgrid">
+<a class="topiccard" href="subsystems.html">
+  <h4>Subsystems, Masks, and Interfaces</h4>
+  <p>Quarter-car suspension</p>
+</a>
+<a class="topiccard" href="sampled-behavior.html">
+  <h4>Model Representations and Sampled Behavior</h4>
+  <p>Mass-spring-damper and operating-point models</p>
+</a>
+<a class="topiccard" href="feedback.html">
+  <h4>Feedback and Actuator Limits</h4>
+  <p>Conveyor or cruise control</p>
+</a>
+<a class="topiccard" href="data-and-maps.html">
+  <h4>Data, Component Maps, and Custom Equations</h4>
+  <p>Fan and pump curves</p>
+</a>
+<a class="topiccard" href="operating-modes.html">
+  <h4>Operating Modes and Maintainable Models</h4>
+  <p>Thermal management</p>
+</a>
+</div>
+<h3 class="part">AI-agent tools, verification, and sensitivity</h3>
+<div class="topicgrid">
+<a class="topiccard" href="ai-agents.html">
+  <h4>AI Agents, Verification, and Sensitivity</h4>
+  <p>Familiar thermal and suspension models</p>
+</a>
+</div>
+<h3 class="part">Consolidation and project work</h3>
+<div class="topicgrid">
+<a class="topiccard" href="consolidation.html">
+  <h4>Catch-Up and Consolidation</h4>
+  <p>Repairing and reproducing earlier models</p>
+</a>
+<a class="topiccard" href="integration.html">
+  <h4>Project Work and Integration Clinics</h4>
+  <p>Equipment-cooling system</p>
+</a>
+<a class="topiccard" href="delivery.html">
+  <h4>Independent Synthesis and Professional Delivery</h4>
+  <p>A system you choose</p>
+</a>
+</div>
+  
+</section>
+
+<section>
+  <h2>Optional textbook</h2>
+  <p>Most of the readings come from two free resources:</p>
+  <ul class="howto">
+    <li><a href="https://people.uncw.edu/hermanr/mat361/simulink/ODE_Simulink2021.pdf" target="_blank" rel="noopener">Solving Differential Equations Using Simulink</a>
+        by Russell Herman, licensed under
+        <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/us/" target="_blank" rel="noopener">CC BY-NC-SA 3.0 US</a>.</li>
+    <li><a href="https://eng.ox.ac.uk/media/skagi1c2/simulink_introduction-compressed.pdf" target="_blank" rel="noopener">An Introduction to Using Simulink</a>
+        by Eric Peasley, University of Oxford.</li>
+  </ul>
+  <p>Their screenshots come from older Simulink releases, so menus may look different from yours.</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Course by <a href="https://tjkim96.github.io/">T. Jaisohn Kim</a>. Lecture videos are published at
+    <a href="https://www.youtube.com/@jaisohnkim" target="_blank" rel="noopener">youtube.com/@jaisohnkim</a>.
+    MATLAB and Simulink are registered trademarks of The MathWorks, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>
