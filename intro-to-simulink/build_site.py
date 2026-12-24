@@ -18,6 +18,11 @@ COURSE = "Introduction to Simulink for Mechanical Engineers"
 
 # Video title -> YouTube video ID.
 KNOWN = {
+    "Why Learn Simulink?": "hfiqLrNUi2c",
+    "Why Engineers Need Models and Simulink": "5H_et7I-7tE",
+    "Build Your First Simulink Model": "tJqAg6V3mJU",
+    "How to Model a Differential Equation in Simulink": "fuQgQP1_RZU",
+    "Initial Conditions and Reference Checks in Simulink": "3W1fKxJMbMA",
 }
 
 # ---------------------------------------------------------------------------
@@ -44,7 +49,7 @@ TOPICS = [
            "Build a first-order model and check it against a known solution"],
     videos=["Why Learn Simulink?", "Start the Week in MATLAB Course Designer",
             "Why Engineers Need Models and Simulink", "Build Your First Simulink Model",
-            "How to Model a Differential Equation in Simulink", "Initial Conditions and Reference Checks"],
+            "How to Model a Differential Equation in Simulink", "Initial Conditions and Reference Checks in Simulink"],
     readings=[herman("sections 1.1 and 2.2: solving an ODE, and Newton's law of cooling (pp. 1 and 29)"),
               oxford("pp. 3–6: Simulink basics")]),
   dict(slug="equations-and-states", title="Equations, States, and Integrator Chains",
