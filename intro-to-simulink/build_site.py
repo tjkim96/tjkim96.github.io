@@ -243,11 +243,101 @@ COURSE_READINGS = {
 FILES = "https://github.com/tjkim96/Intro-to-Simulink/tree/main/"
 HOMEWORK = {
   "first-model": [
-    ("Easy", "Parameter change and time constant"),
-    ("Easy", "Changed initial condition"),
-    ("Medium", "Falling object with linear drag"),
-    ("Hard", "Cooling with a step in bath temperature"),
+    "Parameter change and time constant",
+    "Changed initial condition",
+    "Falling object with linear drag",
+    "Cooling with a step in bath temperature",
   ],
+}
+
+# ---------------------------------------------------------------------------
+# The paragraph at the top of each topic page. Each one links back to the topic
+# before it and ahead to the topic after it, so update the neighbors together.
+# ---------------------------------------------------------------------------
+INTRO = {
+  "first-model":
+    "This topic opens the course by asking why engineers simulate at all, and when Simulink is a good tool "
+    "for the job. You will turn a single first-order equation, for a hot aluminum component cooling in a water "
+    "bath, into a working model, and then check it against a known solution. That habit of building from an "
+    "equation and checking the result carries through every later topic. Next, you will apply it to equations "
+    "of motion, where one integrator is no longer enough.",
+  "equations-and-states":
+    "In the first topic, you built a cooling model around a single integrator and checked it against a known "
+    "solution. Equations of motion involve acceleration, so here you will read them term by term, choose "
+    "states, and chain integrators to model a mass-spring-damper and a pendulum. The pendulum also shows where "
+    "a convenient linear approximation stops being good enough. That sets up the next topic, where you will "
+    "connect several balance equations and add the blocks that nonlinear behavior calls for.",
+  "nonlinear-blocks":
+    "So far, each system has had one governing equation, built from states and chains of integrators. This "
+    "topic couples two or more balances and introduces blocks for drag, radiation, dead zones, limits, and "
+    "decisions, with a check of signs, units, and limiting cases for the finished model. These larger models "
+    "raise more design questions than you can answer by editing values and clicking Run. The next topic "
+    "therefore moves control of your simulations into MATLAB scripts.",
+  "matlab-studies":
+    "You can now build models with several states and nonlinear terms, and check that they behave sensibly. "
+    "Here you will run them from MATLAB, log their signals, and compare design options, such as dampers, in a "
+    "way someone else can reproduce. A recommendation is only as good as the numbers behind it. The next topic "
+    "asks how far you can trust those numbers, by looking at what the solver does between the points on your plot.",
+  "solvers":
+    "The last topic made your studies repeatable, but a result that repeats can still be inaccurate. This topic "
+    "shows how a solver moves through time, how step size, tolerance, and solver type change an answer, and how "
+    "to handle stiff systems and sudden events. With the numerics under control, a remaining wrong result points "
+    "to the model or its physics. Finding that kind of fault is the subject of the next topic.",
+  "debugging":
+    "Having learned to judge the solver, you can now separate numerical error from mistakes in the model itself. "
+    "In this topic you will trace wrong values to their source, resolve algebraic loops, and decide what a model "
+    "should do at a physical limit, such as a tank running empty. These habits matter more as models grow. Next, "
+    "you will keep larger systems readable by splitting them into subsystems with clear interfaces.",
+  "subsystems":
+    "You can now build a model, run studies with it, and track down its faults. As a system grows, a single "
+    "diagram becomes hard to follow, so this topic divides a quarter-car suspension into reusable components with "
+    "named ports, units, and masks. Clear components also make it easier to swap one description of a part for "
+    "another. The next topic uses that idea to compare different representations of a system, including ones that "
+    "run on samples.",
+  "sampled-behavior":
+    "After organizing systems into components, you will now look at the different forms a component can take. This "
+    "topic compares integrator, transfer-function, and state-space models, linearizes around an operating point, "
+    "and shows what changes when a model runs on samples instead of continuous time. Controllers depend on all of "
+    "these ideas. The next topic closes the loop around a system and deals with what a real actuator can deliver.",
+  "feedback":
+    "The last topic gave you linear and sampled views of a system, which are the groundwork for control. Here you "
+    "will build a feedback loop, compare P, PI, and PID control, and deal with saturation, windup, disturbances, "
+    "and sampled controllers. Real loops also include parts whose behavior comes from measurements rather than "
+    "from a neat equation. Next, you will bring measured data and component curves into your models.",
+  "data-and-maps":
+    "Your feedback loops have so far relied on equations for every part. This topic adds measured time histories, "
+    "fan and pump maps as lookup tables, and custom relationships that you check before connecting them. Equipment "
+    "described this way often behaves differently as conditions change, for example when a fan switches on. The "
+    "next topic models those operating modes and keeps the growing model maintainable.",
+  "operating-modes":
+    "With measured data and component maps, your models can now describe real equipment. This topic makes that "
+    "equipment switch between modes, using hysteresis to prevent chatter, and organizes the result with buses, "
+    "reusable libraries, and careful restructuring. A well-organized model with defined checks is something you "
+    "can safely ask an AI agent to work on. The next topic does that, and keeps you responsible for verifying "
+    "what comes back.",
+  "ai-agents":
+    "You now know how to build, organize, and test a model yourself, which is what you need to judge work done by "
+    "someone, or something, else. In this topic you will give an AI agent a small, well-specified task, review and "
+    "test its changes, and study how sensitive your conclusions are to parameters and model detail. It adds the "
+    "last major skill before your own project. The next topic pauses to close gaps and get your earlier work into "
+    "reproducible shape.",
+  "consolidation":
+    "The earlier topics took you from a single cooling equation to agent-assisted models that you verify yourself. "
+    "Before combining those skills, this topic has you repair common setup, interface, and logging mistakes, rerun "
+    "a study from a clean start, and package a model so that someone else can run it. A clean, reproducible "
+    "starting point makes integration much easier. Next, you will connect separate components into one "
+    "equipment-cooling system while you develop your project.",
+  "integration":
+    "With your earlier models repaired and packaged, you are ready to make them work together. This topic connects "
+    "components through documented interfaces, adds fan logic, a sensor, and component maps, and checks the whole "
+    "system over a realistic scenario, using an equipment-cooling example alongside your own project. A working "
+    "system is not the end of the job. In the final topic, you will review, explain, and defend the results.",
+  "delivery":
+    "The last topic brought components together into a complete, checked system. To finish the course, you will "
+    "trace the physics and assumptions in an unfamiliar model and defend a result, including its limits, to an "
+    "engineering audience. The same cycle you started with, from equations to model to evidence, is what makes "
+    "that defense convincing. You will also see when tools such as Simscape, Stateflow, or Simulink Test are "
+    "worth learning next.",
 }
 
 # ---------------------------------------------------------------------------
@@ -256,6 +346,11 @@ HOMEWORK = {
 def esc(s): return html.escape(s, quote=True)
 
 def published(t): return [v for v in t["videos"] if v in KNOWN]
+
+def check_ids(t):
+    """IDs of everything on a topic page that has a checkbox."""
+    return ([f"r:{t['slug']}/{name}" for _, _, name in COURSE_READINGS.get(t["slug"], [])]
+            + ["v:" + KNOWN[v] for v in published(t)])
 
 def page_shell(title, active, body, description):
     nav = [("index.html", "Home"), ("index.html#topics", "Topics")]
@@ -310,7 +405,8 @@ def render_video(title):
 def render_reading(slug, title, name):
     path = f"readings/{slug}/{name}.pdf"
     assert os.path.isfile(os.path.join(OUT, path)), path
-    return (f'<li class="reading"><span class="tag">PDF</span>'
+    return (f'<li class="reading"><input type="checkbox" data-id="r:{slug}/{name}" aria-label="Completed reading: {esc(title)}">'
+            f'<span class="tag">PDF</span>'
             f'<a href="{path}" target="_blank" rel="noopener">Reading: {esc(title)}</a></li>')
 
 def render_lessons(t):
@@ -327,7 +423,7 @@ def render_homework(slug):
         return '<article class="panel">\n<h2>Homework</h2>\n<p class="note">Homework for this topic is coming soon.</p>\n</article>'
     for name in ("homework.pdf", "solutions.pdf"):
         assert os.path.isfile(os.path.join(OUT, "homework", slug, name)), name
-    problems = "\n".join(f"<li><strong>{esc(level)}:</strong> {esc(title)}</li>" for level, title in HOMEWORK[slug])
+    problems = "\n".join(f"<li>{esc(title)}</li>" for title in HOMEWORK[slug])
     return f"""<article class="panel">
 <h2>Homework</h2>
 <ol class="problems">
@@ -360,19 +456,18 @@ def render_topic(i):
     goals = "\n".join(f"<li>{esc(g)}</li>" for g in t["goals"])
     videos = render_lessons(t)
     heading = "Lectures and readings" if t["slug"] in COURSE_READINGS else "Lectures"
-    progress = '<p class="progress" data-page-progress></p>' if published(t) else ""
+    progress = '<p class="progress" data-page-progress></p>' if check_ids(t) else ""
     readings = ""
     if t.get("readings"):
         items = "\n".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(x)}</a></li>' for x, u in t["readings"])
         readings = f'<article class="panel">\n<h2>Optional reading</h2>\n<ul class="plain">\n{items}\n</ul>\n</article>'
     body = f"""
 <h1>{esc(t['title'])}</h1>
-<p class="example">Example: {esc(t['example'])}</p>
-<p class="blurb">{esc(t['blurb'])}</p>
+<p class="blurb">{esc(INTRO[t['slug']])}</p>
 {progress}
 <div class="panels">
 <article class="panel">
-<h2>What you will learn</h2>
+<h2>Learning Objectives</h2>
 <ul class="goals">
 {goals}
 </ul>
@@ -397,8 +492,8 @@ def render_index():
         if t.get("part"):
             if out: out.append("</div>")
             out.append(f'<h3 class="part">{esc(t["part"])}</h3>\n<div class="topicgrid">')
-        ids = json.dumps(["v:" + KNOWN[v] for v in published(t)])
-        progress = f'\n  <p class="progress" data-ids="{esc(ids)}"></p>' if published(t) else ""
+        ids = json.dumps(check_ids(t))
+        progress = f'\n  <p class="progress" data-ids="{esc(ids)}"></p>' if check_ids(t) else ""
         out.append(f'<a class="topiccard" href="{t["slug"]}.html">\n  <h4>{esc(t["title"])}</h4>\n'
                    f'  <p>{esc(t["example"])}</p>{progress}\n</a>')
     out.append("</div>")
@@ -408,7 +503,7 @@ def render_index():
     elif n_pub: callout = '<p class="callout">The course is still in production. New videos are linked here as they are published.</p>'
     else: callout = ('<p class="callout">The course is in production and no lectures are published yet. '
                      'The topics and titles below show the plan and may change.</p>')
-    progress_help = ("<li>Check off each video as you finish it. Your progress is saved in this browser only, "
+    progress_help = ("<li>Check off each reading and video as you finish it. Your progress is saved in this browser only, "
                      "so it does not follow you to another device.</li>") if n_pub else ""
     reset = '<p><button type="button" id="reset-progress">Reset my progress</button></p>' if n_pub else ""
     body = f"""
@@ -518,8 +613,7 @@ h2{font-size:1.35rem;margin:2.2em 0 0.8em;border-bottom:1px solid var(--line);pa
 .topiccard h4{margin:0 0 6px;font-size:1.02rem;color:var(--accent-ink);}
 .topiccard p{margin:0;color:var(--muted);font-size:0.95rem;line-height:1.45;}
 
-.example{margin:0;color:var(--muted);font-family:var(--sans);font-size:0.95rem;}
-.blurb{margin:1em 0 0;font-size:1.08rem;}
+.blurb{margin:0;font-size:1.08rem;}
 .progress,.topiccard .progress{margin:8px 0 0;color:var(--muted);font-family:var(--sans);font-size:0.9rem;}
 .panels{margin-top:1.6em;display:flex;flex-direction:column;gap:18px;}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;}
@@ -536,8 +630,7 @@ h2{font-size:1.35rem;margin:2.2em 0 0.8em;border-bottom:1px solid var(--line);pa
 .videos li input{margin:5px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
 .videos li.done a{opacity:0.55;text-decoration:line-through;}
 
-.videos li.reading{align-items:baseline;}
-.tag{flex:none;font-size:0.68rem;font-weight:700;letter-spacing:0.04em;color:var(--accent-ink);border:1px solid #e7c6bc;background:#fbeeea;border-radius:4px;padding:0 4px;}
+.tag{flex:none;margin-top:3px;line-height:1.4;font-size:0.68rem;font-weight:700;letter-spacing:0.04em;color:var(--accent-ink);border:1px solid #e7c6bc;background:#fbeeea;border-radius:4px;padding:0 4px;}
 .problems{padding-left:1.4em;margin-bottom:10px !important;}
 .panel h3{margin:16px 0 6px;font-size:1rem;}
 .topicnav{display:flex;justify-content:space-between;gap:24px;margin-top:2.5em;padding-top:1em;border-top:1px solid var(--line);font-family:var(--sans);font-size:0.95rem;}
