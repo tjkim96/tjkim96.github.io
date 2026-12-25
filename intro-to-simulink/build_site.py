@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-Generates the "Introduction to Simulink for Mechanical Engineers" course site.
+Generates the "Introduction to Simulink" course site.
 
 Run: python build_site.py
 Writes the HTML pages, assets/style.css and assets/progress.js next to this file.
 GitHub Pages serves this folder at https://tjkim96.github.io/intro-to-simulink/
+
+To add a course reading or homework: put the PDFs in readings/<slug>/ or homework/<slug>/ and
+list them in COURSE_READINGS or HOMEWORK.
 
 To publish a video: add its YouTube ID to KNOWN, using the exact title from
 TOPICS, then run this script again. The title becomes a link with a checkbox,
@@ -14,7 +17,7 @@ import html, json, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 CHANNEL = "https://www.youtube.com/@jaisohnkim"
-COURSE = "Introduction to Simulink for Mechanical Engineers"
+COURSE = "Introduction to Simulink"
 
 # Video title -> YouTube video ID.
 KNOWN = {
@@ -109,7 +112,8 @@ TOPICS = [
            "Tell a failed simulation apart from a physically wrong result"],
     videos=["Diagnose, Don't Guess", "Read the Model Before You Edit It", "What Is an Algebraic Loop?",
             "Resolving an Algebraic Loop", "When the Tank Runs Empty", "Isolate, Predict, Change One Thing"],
-    readings=[("Common mistakes and best practices, LibreTexts, section 11.15",
+    readings=[("Algebraic loops: a short primer (PDF)", "readings/debugging/algebraic-loops-primer.pdf"),
+              ("Common mistakes and best practices, LibreTexts, section 11.15",
                "https://eng.libretexts.org/Courses/Irvine_Valley_College/Fundamentals_of_MATLAB_Programming/"
                "11%3A_Introduction_to_Simulink/11.15%3A_Common_Mistakes_and_Best_Practices")]),
 
@@ -215,6 +219,38 @@ TOPICS = [
 ]
 
 # ---------------------------------------------------------------------------
+# Course readings (PDFs in readings/<slug>/). Each one is listed just before the
+# video named here, which is where it sits in the course's activity order.
+# ---------------------------------------------------------------------------
+COURSE_READINGS = {
+  "first-model": [
+    ("Why Learn Simulink?", "Course Overview", "course-overview"),
+    ("Why Engineers Need Models and Simulink", "Start Here: How This Course Works", "start-here"),
+    ("Why Engineers Need Models and Simulink", "Why Simulate? A Design Decision", "why-simulate"),
+    ("Build Your First Simulink Model", "Modeling a Cooling Aluminum Component", "cooling-component"),
+  ],
+  "nonlinear-blocks": [
+    ("Two Balances, One Model", "Two Temperatures, Two Balances", "two-temperatures"),
+  ],
+  "debugging": [
+    ("Read the Model Before You Edit It", "Read Before You Edit", "read-before-you-edit"),
+    ("What Is an Algebraic Loop?", "A Temperature That Depends on Itself", "self-dependent-temperature"),
+    ("When the Tank Runs Empty", "A Tank at Its Limit", "tank-at-its-limit"),
+  ],
+}
+
+# Homework: add a topic here once its PDFs are in homework/<slug>/ and its files are on GitHub.
+FILES = "https://github.com/tjkim96/Intro-to-Simulink/tree/main/"
+HOMEWORK = {
+  "first-model": [
+    ("Easy", "Parameter change and time constant"),
+    ("Easy", "Changed initial condition"),
+    ("Medium", "Falling object with linear drag"),
+    ("Hard", "Cooling with a step in bath temperature"),
+  ],
+}
+
+# ---------------------------------------------------------------------------
 # HTML helpers
 # ---------------------------------------------------------------------------
 def esc(s): return html.escape(s, quote=True)
@@ -242,7 +278,7 @@ def page_shell(title, active, body, description):
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">Intro&nbsp;to&nbsp;Simulink <span>· for mechanical engineers</span></a>
+    <a class="brand" href="index.html">Intro&nbsp;to&nbsp;Simulink</a>
     <nav aria-label="Main">
 {nav_html}
       <a href="{CHANNEL}" target="_blank" rel="noopener">YouTube ↗</a>
@@ -271,6 +307,44 @@ def render_video(title):
                 f'▶ {esc(title)}</a></li>')
     return f'<li class="soon">{esc(title)}</li>'
 
+def render_reading(slug, title, name):
+    path = f"readings/{slug}/{name}.pdf"
+    assert os.path.isfile(os.path.join(OUT, path)), path
+    return (f'<li class="reading"><span class="tag">PDF</span>'
+            f'<a href="{path}" target="_blank" rel="noopener">Reading: {esc(title)}</a></li>')
+
+def render_lessons(t):
+    readings = COURSE_READINGS.get(t["slug"], [])
+    assert all(before in t["videos"] for before, _, _ in readings), t["slug"]
+    items = []
+    for v in t["videos"]:
+        items += [render_reading(t["slug"], title, name) for before, title, name in readings if before == v]
+        items.append(render_video(v))
+    return "\n".join(items)
+
+def render_homework(slug):
+    if slug not in HOMEWORK:
+        return '<article class="panel">\n<h2>Homework</h2>\n<p class="note">Homework for this topic is coming soon.</p>\n</article>'
+    for name in ("homework.pdf", "solutions.pdf"):
+        assert os.path.isfile(os.path.join(OUT, "homework", slug, name)), name
+    problems = "\n".join(f"<li><strong>{esc(level)}:</strong> {esc(title)}</li>" for level, title in HOMEWORK[slug])
+    return f"""<article class="panel">
+<h2>Homework</h2>
+<ol class="problems">
+{problems}
+</ol>
+<ul class="plain">
+<li><a href="homework/{slug}/homework.pdf" target="_blank" rel="noopener">Homework problems (PDF)</a></li>
+<li><a href="{FILES}{slug}/homework/starter" target="_blank" rel="noopener">Starter models and scripts on GitHub</a></li>
+</ul>
+<h3>Solutions</h3>
+<p class="note">Try the problems first.</p>
+<ul class="plain">
+<li><a href="homework/{slug}/solutions.pdf" target="_blank" rel="noopener">Solution document (PDF)</a></li>
+<li><a href="{FILES}{slug}/homework/solutions" target="_blank" rel="noopener">Solution models on GitHub</a></li>
+</ul>
+</article>"""
+
 def videos_note(t):
     done = len(published(t))
     if done == len(t["videos"]):
@@ -284,7 +358,8 @@ def render_topic(i):
     prev = f'<a href="{TOPICS[i-1]["slug"]}.html" class="prevnext">← {esc(TOPICS[i-1]["title"])}</a>' if i else "<span></span>"
     nxt = f'<a href="{TOPICS[i+1]["slug"]}.html" class="prevnext next">{esc(TOPICS[i+1]["title"])} →</a>' if i + 1 < len(TOPICS) else "<span></span>"
     goals = "\n".join(f"<li>{esc(g)}</li>" for g in t["goals"])
-    videos = "\n".join(render_video(v) for v in t["videos"])
+    videos = render_lessons(t)
+    heading = "Lectures and readings" if t["slug"] in COURSE_READINGS else "Lectures"
     progress = '<p class="progress" data-page-progress></p>' if published(t) else ""
     readings = ""
     if t.get("readings"):
@@ -303,13 +378,14 @@ def render_topic(i):
 </ul>
 </article>
 <article class="panel">
-<h2>Lectures</h2>
+<h2>{heading}</h2>
 {videos_note(t)}
 <ol class="videos">
 {videos}
 </ol>
 </article>
 {readings}
+{render_homework(t["slug"])}
 </div>
 <nav class="topicnav" aria-label="Previous and next topic">{prev}{nxt}</nav>
 """
@@ -338,8 +414,8 @@ def render_index():
     body = f"""
 <section class="hero">
   <h1>{COURSE}</h1>
-  <p class="lede">Learn to take a mechanical system's governing equations, build the model in Simulink, and check
-  that the results make sense. Every topic works through real mechanical engineering examples: heat transfer,
+  <p class="lede">Learn to take a system's governing equations, build the model in Simulink, and check
+  that the results make sense. Every topic works through real engineering examples: heat transfer,
   vibration, suspensions, tanks, and feedback control.</p>
   {callout}
 </section>
@@ -353,21 +429,22 @@ def render_index():
 </figure>
 
 <section>
-  <h2>Who it is for</h2>
-  <p>Mechanical engineering juniors and seniors, and anyone with a similar background. You should be comfortable
+  <h2>Audience</h2>
+  <p>Upper-level engineering and science students, and anyone with a similar background. You should be comfortable
   with MATLAB or numerical methods, differential equations, and introductory control. No Simulink experience is
   assumed. You need MATLAB and Simulink to follow along.</p>
 </section>
 
 <section>
-  <h2>How to use this site</h2>
+  <h2>How to Take This (Free) Course</h2>
   <ul class="howto">
     <li>Take the topics in order. Each one builds on the models before it, and the course is planned at about one topic a week.</li>
+    <li>On each topic page, work from top to bottom: read each PDF and watch each video in the order listed.</li>
     <li>Build each model yourself as you watch. The equations are given, so you can focus on the model.</li>
-    <li>The readings are optional. They show the same ideas in another author's words.</li>
+    <li>Finish with the homework at the bottom of the page, then compare your work with the solutions.</li>
     {progress_help}
   </ul>
-  <p>This site covers the lectures and readings. The practice exercises and homework are not posted here.</p>
+  <p>Homework is posted for the first topic, and more is coming. The books listed under Optional reading are extra.</p>
 </section>
 
 <section id="topics">
@@ -390,7 +467,7 @@ def render_index():
 </section>
 """
     return page_shell("Home", "index.html", body,
-                      "A video course that teaches mechanical engineers to build, run, and check Simulink models, "
+                      "A free video course on how to build, run, and check Simulink models, "
                       "from a first cooling model to an independent project.")
 
 CSS = """/* Colors and fonts match the Numerical Methods course site. */
@@ -459,6 +536,10 @@ h2{font-size:1.35rem;margin:2.2em 0 0.8em;border-bottom:1px solid var(--line);pa
 .videos li input{margin:5px 0 0;width:1rem;height:1rem;flex:none;accent-color:var(--accent);cursor:pointer;}
 .videos li.done a{opacity:0.55;text-decoration:line-through;}
 
+.videos li.reading{align-items:baseline;}
+.tag{flex:none;font-size:0.68rem;font-weight:700;letter-spacing:0.04em;color:var(--accent-ink);border:1px solid #e7c6bc;background:#fbeeea;border-radius:4px;padding:0 4px;}
+.problems{padding-left:1.4em;margin-bottom:10px !important;}
+.panel h3{margin:16px 0 6px;font-size:1rem;}
 .topicnav{display:flex;justify-content:space-between;gap:24px;margin-top:2.5em;padding-top:1em;border-top:1px solid var(--line);font-family:var(--sans);font-size:0.95rem;}
 .prevnext{text-decoration:none;font-weight:600;max-width:48%;}
 .prevnext.next{text-align:right;}
